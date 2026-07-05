@@ -63,13 +63,14 @@ async function onFormSubmit(event) {
 }
 
 async function onLoadMoreClick() {
-  currentPage += 1;
+  const nextPage = currentPage + 1;
 
   hideLoadMoreButton();
   showLoader();
 
   try {
-    const data = await getImagesByQuery(currentQuery, currentPage);
+    const data = await getImagesByQuery(currentQuery, nextPage);
+    currentPage = nextPage;
 
     createGallery(data.hits);
     updateLoadMoreState();
